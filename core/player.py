@@ -18,6 +18,7 @@ class Player:
     def speak(self):
         print(f"hi my name is {self.name} i em a {self.profession}")
 
-    def attack(self):
-        pass
-
+    @staticmethod
+    def attack(player, monster):
+        player = player
+        monster = monster

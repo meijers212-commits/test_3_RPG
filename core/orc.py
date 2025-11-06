@@ -1,4 +1,5 @@
 import  random
+
 class Orc:
     __weapon_list = ["Knife", "sword", "axe"]
     def __init__(self, name: str, hp: int = 50, type: str = "orc",weapon: int = 0):
@@ -16,6 +17,7 @@ class Orc:
 
     def attack(self):
         pass
+
 
 
 
