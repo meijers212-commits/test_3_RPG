@@ -1,0 +1,90 @@
+import random
+import random
+from core.player import Player
+from core.orc import Orc
+from core.goblin import Goblin
+
+class Game:
+    def start(self):
+        print("welcom to game RPG")
+        self.show_menu()
+
+    def show_menu(self):
+        while True:
+            choice = input(f"Select an action:\n"
+                           f"1. botel\n"
+                           f"2. exit")
+            if choice == "1":
+                player = self.create_player()
+                monster = self.choose_random_monster()
+                self.battle(player, monster)
+            elif choice == "2":
+                print("bay :|")
+                break
+            else:
+                print("anwalid choice")
+
+    def create_player(self):
+        name = input("player name: ")
+        player = Player(name)
+        print(f"player {player.name} type {player.profession}")
+        return player
+
+    def choose_random_monster(self):
+        monster_type = random.choice(["orc", "goblin"])
+        if monster_type == "orc":
+            monster = Orc("orc")
+        else:
+            monster = Goblin("golblin")
+            print(f"monster chocn: {monster.type} name: {monster.name}")
+        return monster
+
+    def roll_dice(self, sides):
+        return random.randint(1, sides)
+
+    def battle(self, player, monster):
+        print("\nstart")
+        player_roll = self.roll_dice(6) + player.speed
+        monster_roll = self.roll_dice(6) + monster.speed
+
+        if player_roll >= monster_roll:
+            attacker = player
+            defender = monster
+        else:
+            attacker = monster
+            defender = player
+
+    ["Knife", "sword", "axe"]
+    while player.hp > 0 and monster.hp > 0:
+        print(f"\n{attacker.name} attakin {defender.name}")
+        attack_roll = self.roll_dice(20) + attacker.speed
+        if attack_roll > defender.armor_rating:
+            damage = self.roll_dice(6) + attacker.power
+        if hasattr(attacker, "weapon"):
+            if attacker.weapon == "knife":
+                damage = int(damage * 0.5)
+        elif attacker.weapon == "sword":
+            damage = int(damage * 1)
+        elif attacker.weapon == "axe":
+            damage = int(damage * 1.5)
+            print(f"Damage caused {damage}")
+            defender.hp -= damage
+        else:
+            print("A missed hit")
+
+        if defender.hp <= 0:
+            print(f"{defender.name} מת!")
+            break
+
+        if isinstance(defender, Goblin):
+            if defender.hp < 10:
+                chance = random.randint(1, 100)
+        if chance <= 30:
+            print(f"{defender.name} ברח מהקרב!")
+            break
+
+    attacker, defender = defender, attacker
+
+
+
+
