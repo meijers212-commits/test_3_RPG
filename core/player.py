@@ -1,8 +1,8 @@
 import random
 
 class Player:
-    def __init__(self, name : str, hp: int = 50):
-        self.hp = hp
+    def __init__(self, name : str):
+        self.hp = 50
         self.name =name
         self.speed = random.randint(5,10)
         self.power = random.randint(5, 10)
@@ -18,7 +18,12 @@ class Player:
     def speak(self):
         print(f"hi my name is {self.name} i em a {self.profession}")
 
-    @staticmethod
-    def attack(player, monster):
-        player = player
-        monster = monster
+    def attack(self, target, roll_dice):
+        attack_roll = roll_dice(20) + self.speed
+        if attack_roll > target.armor_rating:
+            base_damage = roll_dice(6) + self.power
+            damage = int(base_damage)
+            target.hp -= damage
+            print(f"{self.name} attacks and makes {damage} damage to {target.name}.")
+        else:
+            print(f"{self.name} misses {target.name}.")
