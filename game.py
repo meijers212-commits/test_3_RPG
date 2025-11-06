@@ -4,29 +4,16 @@ from core.orc import Orc
 from core.goblin import Goblin
 
 class Game:
-    def start(self):
-        print("welcom to game RPG")
-        self.show_menu()
 
     def show_menu(self):
-        while True:
-            choice = input(f"Select an action:\n"
-                           f"1. botel\n"
-                           f"2. exit")
-            if choice == "1":
-                player = self.create_player()
-                monster = self.choose_random_monster()
-                self.battle(player, monster)
-            elif choice == "2":
-                print("bay :|")
-                break
-            else:
-                print("Invalid choice")
+        choice = input(f"Select an action:\n"
+                       f"1. botel\n"
+                       f"2. exit")
+        return choice
 
     def create_player(self):
         name = input("player name: ")
         player = Player(name)
-        print(f"player {player.name} type {player.profession}")
         return player
 
     def choose_random_monster(self):
@@ -35,7 +22,7 @@ class Game:
             monster = Orc("orc")
         else:
             monster = Goblin("golblin")
-            print(f"monster choic: {monster.type} name: {monster.name}")
+
         return monster
 
     def roll_dice(self, sides):
@@ -60,19 +47,19 @@ class Game:
             if attack_roll > attacked.armor_rating:
                 damage = self.roll_dice(6) + attacker.power
 
-            if hasattr(attacker, "weapon"):
-                if attacker.weapon == "knife":
-                    damage = int(damage * 0.5)
+                if hasattr(attacker, "weapon"):
+                    if attacker.weapon == "knife":
+                        damage = int(damage * 0.5)
 
-                elif attacker.weapon == "sword":
-                    damage = int(damage * 1)
+                    elif attacker.weapon == "sword":
+                        damage = int(damage * 1)
 
-                elif attacker.weapon == "axe":
-                    damage = int(damage * 1.5)
-                print(f"Damage caused {damage}")
-                attacked.hp -= damage
-            else:
-                print("A missed hit")
+                    elif attacker.weapon == "axe":
+                        damage = int(damage * 1.5)
+                    print(f"Damage caused {damage}")
+                    attacked.hp -= damage
+                else:
+                    print("A missed hit")
 
             if attacked.hp <= 0:
                 print(f"{attacked.name} is dade you won :)")
@@ -86,6 +73,29 @@ class Game:
                         break
 
             attacker, defender = attacked, attacker
+
+    def start(self):
+        print("welcom to game RPG")
+        choice = self.show_menu()
+        while True:
+            if choice == "1":
+                player = self.create_player()
+                monster = self.choose_random_monster()
+                self.battle(player, monster)
+            elif choice == "2":
+                print("bay :|")
+                break
+            else:
+                print("Invalid choice")
+
+            player = self.create_player()
+            player.speak()
+            print(f"player: {player.name}")
+
+            monster = self.choose_random_monster()
+            monster.speak()
+
+            self.battle(player, monster)
 
 
 

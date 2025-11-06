@@ -1,8 +1,7 @@
 import random
 
-
 class Player:
-    def __init__(self, name : str, hp: int = 50,  ):
+    def __init__(self, name : str, hp: int = 50):
         self.hp = hp
         self.name =name
         self.speed = random.randint(5,10)
